@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mis Lentes">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>Mis Lentes de Contacto</title>
+    <link rel="icon" href="icon-180.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Background decoration -->
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-icon">👁️</div>
+            <h1>Mis Lentes</h1>
+            <p class="subtitle">Rastreador de uso de lentes de contacto</p>
+        </header>
+
+        <!-- Alert Banner (hidden by default) -->
+        <div id="alertBanner" class="alert-banner hidden">
+            <div class="alert-icon" id="alertIcon">⚠️</div>
+            <p class="alert-text" id="alertText"></p>
+        </div>
+
+        <!-- Main Counter Card -->
+        <main class="counter-card">
+            <div class="counter-label">Usos registrados</div>
+            <div class="counter-ring" id="counterRing">
+                <svg class="progress-ring" viewBox="0 0 200 200">
+                    <circle class="progress-ring-bg" cx="100" cy="100" r="88" />
+                    <circle class="progress-ring-fill" id="progressFill" cx="100" cy="100" r="88" />
+                </svg>
+                <div class="counter-value" id="counterValue">0</div>
+
+            </div>
+
+            <!-- Status Message -->
+            <div class="status-message" id="statusMessage">
+                ¡Tus lentes están nuevos!
+            </div>
+
+            <!-- Progress bar alternative -->
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div class="progress-labels">
+                <span>0</span>
+                <span>15</span>
+                <span>30</span>
+            </div>
+        </main>
+
+        <!-- Action Buttons -->
+        <div class="actions">
+            <button class="btn btn-primary" id="btnAdd" onclick="addUse()">
+                <span class="btn-icon">＋</span>
+                Registrar uso
+            </button>
+            <button class="btn btn-secondary" id="btnUndo" onclick="undoUse()">
+                <span class="btn-icon">↩</span>
+                Deshacer
+            </button>
+            <button class="btn btn-danger" id="btnReset" onclick="confirmReset()">
+                <span class="btn-icon">🔄</span>
+                Lentes nuevos
+            </button>
+        </div>
+
+        <!-- History Section -->
+        <section class="history-section">
+            <h2>Historial reciente</h2>
+            <div class="history-list" id="historyList">
+                <p class="history-empty">Sin registros aún</p>
+            </div>
+        </section>
+
+        <!-- Reset Confirmation Modal -->
+        <div class="modal-overlay hidden" id="resetModal">
+            <div class="modal">
+                <div class="modal-icon">🔄</div>
+                <h3>¿Cambiaste tus lentes?</h3>
+                <p>Esto reiniciará el contador a 0. Esta acción no se puede deshacer.</p>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>
+                    <button class="btn btn-danger" onclick="resetCounter()">Sí, reiniciar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
